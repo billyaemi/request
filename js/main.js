@@ -1,31 +1,30 @@
-/* Hina Nishide — site script
-   1. JA/EN switch  2. hero slideshow  3. lightbox  4. contact form */
+
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- always start at the top of a page (also on back/forward) ---------- */
+  
   var toTop = function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) toTop();
   window.addEventListener('pageshow', function (e) { if (e.persisted && !location.hash) toTop(); });
 
-  /* ---------- 0. loading screen (home): logo, then fade ---------- */
+  
   var loader = doc.getElementById('loader');
   if (loader) {
     try { sessionStorage.setItem('seen', '1'); } catch (e) {}
     var t0 = Date.now(), gone = false;
     var hide = function () {
       if (gone) return; gone = true;
-      var wait = Math.max(0, 2900 - (Date.now() - t0));   // let the logo settle
+      var wait = Math.max(0, 2900 - (Date.now() - t0));
       setTimeout(function () { loader.classList.add('done'); }, wait);
     };
     if (doc.readyState === 'complete') hide(); else window.addEventListener('load', hide);
     setTimeout(hide, 5500);
   }
 
-  /* ---------- 1. language ---------- */
+  
   var PAGE_RE = /^(index|works|about|contact)\.html(#.*)?$/;
 
   function currentLang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'ja'; }
@@ -50,7 +49,6 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });
 
-    // keep the chosen language when moving between pages (works even without storage)
     [].forEach.call(doc.querySelectorAll('a[href]'), function (a) {
       var h = a.getAttribute('href');
       var hash = '';
@@ -71,7 +69,7 @@
   });
   applyLang(currentLang());
 
-  /* ---------- 2. hero slideshow ---------- */
+  
   var hero = doc.getElementById('hero');
   if (hero && hero.querySelectorAll('.dots button').length) {
     var slides = [].slice.call(hero.querySelectorAll('.slide'));
@@ -98,12 +96,13 @@
     start();
   }
 
-  /* home: switch the header to its solid style after the full-screen hero */
-  if (hero && doc.body.classList.contains('home')) {
+  
+  var topEl = hero || doc.querySelector('.pagehead');
+  if (topEl && doc.body.classList.contains('home')) {
     var ticking = false;
     var check = function () {
       ticking = false;
-      doc.body.classList.toggle('past-hero', window.scrollY > hero.offsetHeight - 70);
+      doc.body.classList.toggle('past-hero', window.scrollY > topEl.offsetHeight - 70);
     };
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(check); }
@@ -111,7 +110,7 @@
     check();
   }
 
-  /* ---------- 3. lightbox (YouTube + images) ---------- */
+  
   var cells = doc.querySelectorAll('.cell[data-yt], .cell[data-img], .cell[data-video]');
   if (cells.length) {
     var lb = doc.createElement('div');
@@ -127,7 +126,7 @@
 
     var close = function () {
       lb.classList.remove('open');
-      body.innerHTML = '';           // stops playback
+      body.innerHTML = '';
       doc.body.style.overflow = '';
       if (lastFocus) lastFocus.focus();
     };
@@ -137,8 +136,6 @@
       var ytUrl = yt ? 'https://youtu.be/' + encodeURIComponent(yt) +
                        (start ? '?t=' + parseInt(start, 10) : '') : '';
 
-      // YouTube refuses to play inside a page opened from a local file (error 153),
-      // so when previewing from disk just open YouTube itself.
       if (yt && location.protocol === 'file:') {
         window.open(ytUrl, '_blank', 'noopener');
         return;
@@ -177,8 +174,7 @@
     });
   }
 
-
-  /* ---------- 3a. dropdown groups ---------- */
+  
   [].forEach.call(doc.querySelectorAll('.acc'), function (acc) {
     var h = acc.querySelector('.acc-h'), b = acc.querySelector('.acc-b');
     h.addEventListener('click', function () {
@@ -189,7 +185,18 @@
     });
   });
 
-  /* ---------- 3b. audio player: track list + waveform + sticky player ---------- */
+  
+  [].forEach.call(doc.querySelectorAll('[data-listen]'), function (t) {
+    t.addEventListener('click', function () {
+      var acc = doc.querySelector('.acc[data-id="' + t.getAttribute('data-listen') + '"]');
+      if (!acc) return;
+      if (!acc.classList.contains('open')) acc.querySelector('.acc-h').click();
+      acc.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      acc.classList.remove('flash'); void acc.offsetWidth; acc.classList.add('flash');
+    });
+  });
+
+  
   var tracks = [].slice.call(doc.querySelectorAll('.track'));
   if (tracks.length) {
     var au = new Audio(); au.preload = 'none';
@@ -243,7 +250,6 @@
         if (cur !== tr) play(tr);
         seekTo(e, this);
       });
-      // show durations without downloading the audio
       var m = new Audio(); m.preload = 'metadata'; m.src = tr.getAttribute('data-src');
       m.addEventListener('loadedmetadata', function () {
         tr._dur = fmt(m.duration);
@@ -275,7 +281,7 @@
     });
   }
 
-  /* ---------- 4. contact form (Formspree) ---------- */
+  
   var form = doc.getElementById('contact-form');
   if (form) {
     var btn = form.querySelector('.submit-btn');

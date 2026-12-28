@@ -9,17 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=35">
 <script>
   (function(){var l='ja',m=location.search.match(/[?&]lang=(ja|en)/);
   try{if(m){l=m[1];}else{var s=sessionStorage.getItem('lang');if(s==='en'||s==='ja'){l=s;}}}catch(e){if(m){l=m[1];}}
   document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();
-  /* loading screen: first visit of a session, and on reload */
   try{var n=performance.getEntriesByType('navigation')[0];var rl=n&&n.type==='reload';
   if(sessionStorage.getItem('seen')&&!rl){document.documentElement.className+=' no-loader';}}catch(e){}
 </script>
 </head>
-<body>
+<body class="home">
 
 <div id="loader" aria-hidden="true"><img src="img/favicon_3.jpg" alt=""></div>
 
@@ -40,15 +39,17 @@
 </header>
 
 <main>
+  <div class="pagehead">
+    <img class="ph-img" src="img/banner/contact.jpg" alt="" onerror="this.remove()">
+    <div class="wrap"><h1 class="serif">Contact</h1></div>
+  </div>
   <section id="contact">
     <div class="wrap">
-      <h1 class="page-title serif"><span class="hl"><span class="t-ja">お問い合わせ</span><span class="t-en">Contact</span></span></h1>
       <p class="intro">
         <span class="t-ja">作曲・音楽制作のご依頼やご相談は、こちらのフォームよりお送りください。</span>
         <span class="t-en">For commissions and inquiries about composition or music production, please use the form below.</span>
       </p>
 
-      <!-- Formspree form endpoint -->
       <form id="contact-form" action="https://formspree.io/f/mljjddkn" method="POST">
         <div class="field">
           <label for="f-name"><span class="t-ja">お名前</span><span class="t-en">Name</span><span class="req">*</span></label>
@@ -65,13 +66,13 @@
         <div class="field">
           <label for="f-type"><span class="t-ja">ご依頼の種類</span><span class="t-en">Type of request</span></label>
           <select id="f-type" name="type">
-            <option value="" data-ja="選択してください" data-en="Select one">選択してください</option>
-            <option value="Screen / incidental music" data-ja="劇伴音楽" data-en="Screen &amp; incidental music">劇伴音楽</option>
-            <option value="Pop" data-ja="ポップス" data-en="Pop">ポップス</option>
-            <option value="Classical" data-ja="クラシック（室内楽・オーケストラ等）" data-en="Classical (chamber, orchestra, etc.)">クラシック（室内楽・オーケストラ等）</option>
-            <option value="Mixing" data-ja="MIX" data-en="Mixing">MIX</option>
-            <option value="Score engraving" data-ja="譜面制作" data-en="Score engraving">譜面制作</option>
-            <option value="Other" data-ja="その他" data-en="Other">その他</option>
+            <option value="" data-ja="Select one" data-en="Select one">Select one</option>
+            <option value="Screen / incidental music" data-ja="Screen &amp; incidental music" data-en="Screen &amp; incidental music">Screen &amp; incidental music</option>
+            <option value="Pop" data-ja="Pop" data-en="Pop">Pop</option>
+            <option value="Classical" data-ja="Classical (chamber, orchestra, etc.)" data-en="Classical (chamber, orchestra, etc.)">Classical (chamber, orchestra, etc.)</option>
+            <option value="Mixing" data-ja="Mixing" data-en="Mixing">Mixing</option>
+            <option value="Score engraving" data-ja="Score engraving" data-en="Score engraving">Score engraving</option>
+            <option value="Other" data-ja="Other" data-en="Other">Other</option>
           </select>
         </div>
         <div class="row2">
@@ -110,8 +111,31 @@
   </section>
 </main>
 
-<footer>© 2026 Hina Nishide</footer>
+<footer>
+  <div class="ft-top">
+    <p class="ft-lead"><span class="t-ja">お仕事のご依頼・ご相談はこちらから。</span><span class="t-en">For commissions and enquiries.</span></p>
+    <a class="ft-mail" href="mailto:hinanishide.music@gmail.com">hinanishide.music@gmail.com</a>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-cols">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">X</a></li>
+        <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">SoundCloud</a></li>
+      </ul>
+    </div>
+    <p class="ft-copy">© 2026 Hina Nishide</p>
+  </div>
+  <p class="ft-H" aria-hidden="true">H</p>
+</footer>
 
-<script src="js/main.js?v=14"></script>
+<script src="js/main.js?v=35"></script>
 </body>
 </html>

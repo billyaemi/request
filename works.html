@@ -9,17 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=35">
 <script>
   (function(){var l='ja',m=location.search.match(/[?&]lang=(ja|en)/);
   try{if(m){l=m[1];}else{var s=sessionStorage.getItem('lang');if(s==='en'||s==='ja'){l=s;}}}catch(e){if(m){l=m[1];}}
   document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();
-  /* loading screen: first visit of a session, and on reload */
   try{var n=performance.getEntriesByType('navigation')[0];var rl=n&&n.type==='reload';
   if(sessionStorage.getItem('seen')&&!rl){document.documentElement.className+=' no-loader';}}catch(e){}
 </script>
 </head>
-<body>
+<body class="home">
 
 <div id="loader" aria-hidden="true"><img src="img/favicon_3.jpg" alt=""></div>
 
@@ -40,40 +39,46 @@
 </header>
 
 <main>
+  <div class="pagehead">
+    <img class="ph-img" src="img/banner/works.jpg" alt="" onerror="this.remove()">
+    <div class="wrap"><h1 class="serif">Works</h1></div>
+  </div>
+
   <section id="works">
     <div class="wrap">
-      <h1 class="page-title serif"><span class="hl"><span class="t-ja">作品</span><span class="t-en">Works</span></span></h1>
-      <div class="g">
-        <button class="cell vid" type="button" data-video="video/sonata.mp4">
-          <img src="video/hero.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">ピアノ三重奏のためのソナタ</span><span class="t-en">Sonata for Piano Trio</span></span>
-        </button>
-        <button class="cell poster" type="button" data-img="img/works/fafner.jpg">
-          <img src="img/works/fafner.jpg" loading="lazy" style="object-position:50% 40%"
-               data-alt-ja="蒼穹のファフナー Symphony Orchestra Concert 2026" data-alt-en="Fafner in the Azure Symphony Orchestra Concert 2026" alt="蒼穹のファフナー Symphony Orchestra Concert 2026">
-          <span class="cap">蒼穹のファフナー Symphony Orchestra Concert 2026</span>
-        </button>
-        <button class="cell poster" type="button" data-img="img/works/defonima.jpg">
-          <img src="img/works/defonima.jpg" loading="lazy" style="object-position:50% 18%"
-               data-alt-ja="デフォニマ" data-alt-en="Defonima" alt="デフォニマ">
-          <span class="cap">Defonima / デフォニマ</span>
-        </button>
-        <button class="cell yt" type="button" data-yt="ErIuyZueXoM" data-start="1800">
-          <img src="https://i.ytimg.com/vi/ErIuyZueXoM/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 01</span><span class="t-en">Classical work 01</span></span>
-        </button>
-        <button class="cell yt" type="button" data-yt="0Axq09tgttU">
-          <img src="https://i.ytimg.com/vi/0Axq09tgttU/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 02</span><span class="t-en">Classical work 02</span></span>
-        </button>
-        <button class="cell yt" type="button" data-yt="1iM3igab8Vk">
-          <img src="https://i.ytimg.com/vi/1iM3igab8Vk/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 03</span><span class="t-en">Classical work 03</span></span>
-        </button>
-        <button class="cell yt" type="button" data-yt="B35cnwf27sc">
-          <img src="https://i.ytimg.com/vi/B35cnwf27sc/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 04</span><span class="t-en">Classical work 04</span></span>
-        </button>
+      <div class="g wide">
+        <div class="work">
+          <button class="cell poster" type="button" data-img="img/works/fafner.jpg">
+            <img src="img/works/fafner.jpg" loading="lazy" style="object-position:50% 40%" data-alt-ja="蒼穹のファフナー Symphony Orchestra Concert 2026" data-alt-en="Fafner in the Azure Symphony Orchestra Concert 2026" alt="蒼穹のファフナー Symphony Orchestra Concert 2026">
+          </button>
+          <p class="meta"><strong><span class="t-ja">蒼穹のファフナー Symphony Orchestra Concert</span><span class="t-en">Fafner in the Azure Symphony Orchestra Concert</span></strong><span>2026</span></p>
+        </div>
+        <div class="work">
+          <button class="cell poster" type="button" data-img="img/works/defonima.jpg">
+            <img src="img/works/defonima.jpg" loading="lazy" style="object-position:50% 18%" data-alt-ja="デフォニマ" data-alt-en="Defonima" alt="デフォニマ">
+          </button>
+          <p class="meta"><strong><span class="t-ja">Defonima / デフォニマ</span><span class="t-en">Defonima</span></strong></p>
+        </div>
+        <div class="work">
+          <button class="cell txt" type="button" data-listen="okakoi"><span class="ttl serif"><span class="t-ja">おかこい</span><span class="t-en">Okakoi</span></span></button>
+          <p class="meta"><strong><span class="t-ja">おかこい</span><span class="t-en">Okakoi</span></strong><span><span class="t-ja">劇伴音楽</span><span class="t-en">Incidental music</span></span></p>
+        </div>
+        <div class="work">
+          <button class="cell txt" type="button" data-listen="aoao"><span class="ttl serif"><span class="t-ja">青碧</span><span class="t-en">Aoao</span></span></button>
+          <p class="meta"><strong><span class="t-ja">青碧</span><span class="t-en">Aoao</span></strong><span><span class="t-ja">劇伴音楽</span><span class="t-en">Incidental music</span></span></p>
+        </div>
+        <div class="work">
+          <button class="cell txt" type="button" data-listen="others"><span class="ttl serif"><span class="t-ja">あけぼの</span><span class="t-en">Akebono</span></span></button>
+          <p class="meta"><strong><span class="t-ja">あけぼの</span><span class="t-en">Akebono</span></strong><span><span class="t-ja">劇伴音楽</span><span class="t-en">Incidental music</span></span></p>
+        </div>
+        <div class="work">
+          <button class="cell txt" type="button" data-listen="others"><span class="ttl serif"><span class="t-ja">今フル</span><span class="t-en">Imafuru</span></span></button>
+          <p class="meta"><strong><span class="t-ja">今フル</span><span class="t-en">Imafuru</span></strong><span><span class="t-ja">劇伴音楽</span><span class="t-en">Incidental music</span></span></p>
+        </div>
+        <div class="work">
+          <button class="cell txt" type="button" data-listen="others"><span class="ttl serif">tera</span></button>
+          <p class="meta"><strong>tera（PV）</strong><span>PV</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -81,53 +86,29 @@
   <section id="listen">
     <div class="wrap">
       <h2 class="sec-title serif"><span class="hl">Listen</span></h2>
-      <div class="acc open"><button type="button" class="acc-h" aria-expanded="true"><span class="an">Eclipse / Chamber</span><em>2</em><i></i></button><div class="acc-b"><div class="acc-in"><ol class="tracks">
-        <li class="track" data-src="audio/eclipse.mp3"><button type="button" class="tp" aria-label="Play “Eclipse” pour Violoncelle et Piano"><span class="ic"></span></button><span class="tt">“Eclipse” pour Violoncelle et Piano <small>Cello & Piano</small></span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/eclipse2.mp3"><button type="button" class="tp" aria-label="Play “Eclipse II”"><span class="ic"></span></button><span class="tt">“Eclipse II” <small>Chamber Orchestra</small></span><span class="wf"></span><span class="tm">0:00</span></li>
+      <div class="acc open" data-id="okakoi"><button type="button" class="acc-h" aria-expanded="true"><span class="an"><span class="t-ja">おかこい</span><span class="t-en">Okakoi</span></span><em>5</em><i></i></button><div class="acc-b"><div class="acc-in"><ol class="tracks">
+        <li class="track" data-src="audio/o-m02.mp3"><button type="button" class="tp" aria-label="Play M2"><span class="ic"></span></button><span class="tt">M2</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/o-m03.mp3"><button type="button" class="tp" aria-label="Play M3"><span class="ic"></span></button><span class="tt">M3</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/o-m08.mp3"><button type="button" class="tp" aria-label="Play M8"><span class="ic"></span></button><span class="tt">M8 <span class="t-ja">（メロあり）</span><span class="t-en">(with melody)</span></span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/o-m09.mp3"><button type="button" class="tp" aria-label="Play M9"><span class="ic"></span></button><span class="tt">M9</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/o-m10.mp3"><button type="button" class="tp" aria-label="Play M10"><span class="ic"></span></button><span class="tt">M10</span><span class="wf"></span><span class="tm">0:00</span></li>
       </ol></div></div></div>
-      <div class="acc"><button type="button" class="acc-h" aria-expanded="false"><span class="an">Screen Music — A</span><em>5</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
-        <li class="track" data-src="audio/a-m04.mp3"><button type="button" class="tp" aria-label="Play A_M4"><span class="ic"></span></button><span class="tt">A_M4</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/a-m06.mp3"><button type="button" class="tp" aria-label="Play A_M6"><span class="ic"></span></button><span class="tt">A_M6</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/a-m07.mp3"><button type="button" class="tp" aria-label="Play A_M7"><span class="ic"></span></button><span class="tt">A_M7</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/a-m09.mp3"><button type="button" class="tp" aria-label="Play A_M9"><span class="ic"></span></button><span class="tt">A_M9</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/a-m14.mp3"><button type="button" class="tp" aria-label="Play A_M14"><span class="ic"></span></button><span class="tt">A_M14</span><span class="wf"></span><span class="tm">0:00</span></li>
+      <div class="acc" data-id="aoao"><button type="button" class="acc-h" aria-expanded="false"><span class="an"><span class="t-ja">青碧</span><span class="t-en">Aoao</span></span><em>5</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
+        <li class="track" data-src="audio/a-m04.mp3"><button type="button" class="tp" aria-label="Play M4"><span class="ic"></span></button><span class="tt">M4</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/a-m06.mp3"><button type="button" class="tp" aria-label="Play M6"><span class="ic"></span></button><span class="tt">M6</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/a-m07.mp3"><button type="button" class="tp" aria-label="Play M7"><span class="ic"></span></button><span class="tt">M7</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/a-m09.mp3"><button type="button" class="tp" aria-label="Play M9"><span class="ic"></span></button><span class="tt">M9</span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/a-m14.mp3"><button type="button" class="tp" aria-label="Play M14"><span class="ic"></span></button><span class="tt">M14</span><span class="wf"></span><span class="tm">0:00</span></li>
       </ol></div></div></div>
-      <div class="acc"><button type="button" class="acc-h" aria-expanded="false"><span class="an">Screen Music — O</span><em>5</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
-        <li class="track" data-src="audio/o-m02.mp3"><button type="button" class="tp" aria-label="Play O_M2"><span class="ic"></span></button><span class="tt">O_M2</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/o-m03.mp3"><button type="button" class="tp" aria-label="Play O_M3"><span class="ic"></span></button><span class="tt">O_M3</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/o-m08.mp3"><button type="button" class="tp" aria-label="Play O_M8"><span class="ic"></span></button><span class="tt">O_M8</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/o-m09.mp3"><button type="button" class="tp" aria-label="Play O_M9"><span class="ic"></span></button><span class="tt">O_M9</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/o-m10.mp3"><button type="button" class="tp" aria-label="Play O_M10"><span class="ic"></span></button><span class="tt">O_M10</span><span class="wf"></span><span class="tm">0:00</span></li>
+      <div class="acc" data-id="others"><button type="button" class="acc-h" aria-expanded="false"><span class="an"><span class="t-ja">その他の劇伴・PV</span><span class="t-en">Other screen music & PV</span></span><em>3</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
+        <li class="track" data-src="audio/akebono-m03.mp3"><button type="button" class="tp" aria-label="Play M3 Akebono"><span class="ic"></span></button><span class="tt">M3 <small><span class="t-ja">あけぼの</span><span class="t-en">Akebono</span></small></span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/ima-m11.mp3"><button type="button" class="tp" aria-label="Play M11 Okyakusama"><span class="ic"></span></button><span class="tt">M11 <span class="t-ja">お客さま</span><span class="t-en">Okyakusama</span> <small><span class="t-ja">今フル</span><span class="t-en">Imafuru</span></small></span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/pv-tera.mp3"><button type="button" class="tp" aria-label="Play tera PV"><span class="ic"></span></button><span class="tt">tera <small>PV</small></span><span class="wf"></span><span class="tm">0:00</span></li>
       </ol></div></div></div>
-      <div class="acc"><button type="button" class="acc-h" aria-expanded="false"><span class="an">Screen Music — Other</span><em>3</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
-        <li class="track" data-src="audio/akebono-m03.mp3"><button type="button" class="tp" aria-label="Play M3 (Akebono)"><span class="ic"></span></button><span class="tt">M3 (Akebono)</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/ima-m11.mp3"><button type="button" class="tp" aria-label="Play M11 (Okyakusama)"><span class="ic"></span></button><span class="tt">M11 (Okyakusama)</span><span class="wf"></span><span class="tm">0:00</span></li>
-        <li class="track" data-src="audio/pv-tera.mp3"><button type="button" class="tp" aria-label="Play Tera (PV)"><span class="ic"></span></button><span class="tt">Tera (PV)</span><span class="wf"></span><span class="tm">0:00</span></li>
+      <div class="acc" data-id="classical"><button type="button" class="acc-h" aria-expanded="false"><span class="an"><span class="t-ja">クラシック</span><span class="t-en">Classical</span></span><em>2</em><i></i></button><div class="acc-b" inert><div class="acc-in"><ol class="tracks">
+        <li class="track" data-src="audio/eclipse.mp3"><button type="button" class="tp" aria-label="Play Eclipse"><span class="ic"></span></button><span class="tt">“Eclipse” pour Violoncelle et Piano <small><span class="t-ja">チェロとピアノ</span><span class="t-en">Cello &amp; Piano</span></small></span><span class="wf"></span><span class="tm">0:00</span></li>
+        <li class="track" data-src="audio/eclipse2.mp3"><button type="button" class="tp" aria-label="Play Eclipse II"><span class="ic"></span></button><span class="tt">“Eclipse II” <small><span class="t-ja">室内管弦楽</span><span class="t-en">Chamber Orchestra</span></small></span><span class="wf"></span><span class="tm">0:00</span></li>
       </ol></div></div></div>
-    </div>
-  </section>
-
-  <section id="scores">
-    <div class="wrap">
-      <h2 class="sec-title serif"><span class="hl"><span class="t-ja">室内楽・管弦楽作品</span><span class="t-en">Chamber &amp; Orchestral Works</span></span></h2>
-      <div class="rows">
-        <div class="row">
-          <div class="k"><span class="t-ja">木管五重奏</span><span class="t-en">Woodwind quintet</span></div>
-          <div class="v">Quatre Mouvements <span class="t-ja">〜木管五重奏のための〜</span><span class="t-en">— for Woodwind Quintet</span></div>
-        </div>
-        <div class="row">
-          <div class="k"><span class="t-ja">チェロとピアノ</span><span class="t-en">Cello &amp; piano</span></div>
-          <div class="v">“Eclipse” pour Violoncelle et Piano</div>
-        </div>
-        <div class="row">
-          <div class="k"><span class="t-ja">室内オーケストラ</span><span class="t-en">Chamber orchestra</span></div>
-          <div class="v">“Eclipse II” pour orchestre de chambre</div>
-        </div>
-        <div class="row">
-          <div class="k"><span class="t-ja">ピアノ三重奏</span><span class="t-en">Piano trio</span></div>
-          <div class="v"><span class="t-ja">ピアノ三重奏のためのソナタ</span><span class="t-en">Sonata for Piano Trio</span></div>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -142,9 +123,32 @@
   <button type="button" class="np-close" aria-label="Close player"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 </div>
 
-<footer>© 2026 Hina Nishide</footer>
+<footer>
+  <div class="ft-top">
+    <p class="ft-lead"><span class="t-ja">お仕事のご依頼・ご相談はこちらから。</span><span class="t-en">For commissions and enquiries.</span></p>
+    <a class="ft-mail" href="mailto:hinanishide.music@gmail.com">hinanishide.music@gmail.com</a>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-cols">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">X</a></li>
+        <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">SoundCloud</a></li>
+      </ul>
+    </div>
+    <p class="ft-copy">© 2026 Hina Nishide</p>
+  </div>
+  <p class="ft-H" aria-hidden="true">H</p>
+</footer>
 
-<script src="js/peaks.js?v=14"></script>
-<script src="js/main.js?v=14"></script>
+<script src="js/peaks.js?v=35"></script>
+<script src="js/main.js?v=35"></script>
 </body>
 </html>

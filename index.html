@@ -9,18 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=35">
 <script>
-  /* decide the language before first paint: ?lang=en > saved choice > Japanese */
   (function(){var l='ja',m=location.search.match(/[?&]lang=(ja|en)/);
   try{if(m){l=m[1];}else{var s=sessionStorage.getItem('lang');if(s==='en'||s==='ja'){l=s;}}}catch(e){if(m){l=m[1];}}
   document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();
-  /* loading screen: first visit of a session, and on reload */
   try{var n=performance.getEntriesByType('navigation')[0];var rl=n&&n.type==='reload';
   if(sessionStorage.getItem('seen')&&!rl){document.documentElement.className+=' no-loader';}}catch(e){}
 </script>
 </head>
-<body class="home">
+<body class="home hero-light">
 
 <div id="loader" aria-hidden="true"><img src="img/favicon_3.jpg" alt=""></div>
 
@@ -42,12 +40,16 @@
 
 <main>
   <section id="hero" aria-label="Featured">
-    <h1 class="sr-only">Hina Nishide — <span class="t-ja">作曲家</span><span class="t-en">Composer</span></h1>
+    <p class="sr-only">Hina Nishide — <span class="t-ja">作曲家</span><span class="t-en">Composer</span></p>
 
-    <!-- Full-screen muted looping video (clip from the Piano Trio Sonata). -->
-    <div class="slide on">
-      <video class="cover" src="video/hero.mp4" poster="video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <p class="cap"><span class="t-ja">ピアノ三重奏のためのソナタ</span><span class="t-en">Sonata for Piano Trio</span></p>
+    <div class="slide on split">
+      <div class="split-text">
+        <p class="eyebrow">Composer</p>
+        <h1 class="catch serif"><span class="t-ja">音で、<br>物語に寄り添う。</span><span class="t-en">Music that stays<br>close to the story.</span></h1>
+        <p class="nm serif">Hina Nishide <span class="jp">西出 妃那</span></p>
+      </div>
+      <img class="cover" src="img/hero.jpg" style="object-position:50% 6%"
+           data-alt-ja="西出 妃那 Hina Nishide" data-alt-en="Hina Nishide" alt="西出 妃那 Hina Nishide">
     </div>
   </section>
 
@@ -57,26 +59,55 @@
         <h2 class="serif"><span class="t-ja">最近の作品</span><span class="t-en">Recent Works</span></h2>
         <a class="more" href="works.html"><span class="t-ja">すべて見る</span><span class="t-en">View all</span></a>
       </div>
-      <div class="g">
-        <button class="cell vid" type="button" data-video="video/sonata.mp4">
-          <img src="video/hero.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">ピアノ三重奏のためのソナタ</span><span class="t-en">Sonata for Piano Trio</span></span>
-        </button>
-        <button class="cell yt" type="button" data-yt="ErIuyZueXoM" data-start="1800">
-          <img src="https://i.ytimg.com/vi/ErIuyZueXoM/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 01</span><span class="t-en">Classical work 01</span></span>
-        </button>
-        <button class="cell yt" type="button" data-yt="0Axq09tgttU">
-          <img src="https://i.ytimg.com/vi/0Axq09tgttU/hqdefault.jpg" loading="lazy" alt="">
-          <span class="cap"><span class="t-ja">クラシック作品 02</span><span class="t-en">Classical work 02</span></span>
-        </button>
+      <div class="g wide">
+        <div class="work">
+          <button class="cell poster" type="button" data-img="img/works/fafner.jpg">
+            <img src="img/works/fafner.jpg" loading="lazy" style="object-position:50% 40%"
+                 data-alt-ja="蒼穹のファフナー Symphony Orchestra Concert 2026" data-alt-en="Fafner in the Azure Symphony Orchestra Concert 2026" alt="蒼穹のファフナー Symphony Orchestra Concert 2026">
+          </button>
+          <p class="meta"><strong><span class="t-ja">蒼穹のファフナー Symphony Orchestra Concert</span><span class="t-en">Fafner in the Azure Symphony Orchestra Concert</span></strong><span>2026</span></p>
+        </div>
+        <div class="work">
+          <button class="cell poster" type="button" data-img="img/works/defonima.jpg">
+            <img src="img/works/defonima.jpg" loading="lazy" style="object-position:50% 18%"
+                 data-alt-ja="デフォニマ" data-alt-en="Defonima" alt="デフォニマ">
+          </button>
+          <p class="meta"><strong><span class="t-ja">Defonima / デフォニマ</span><span class="t-en">Defonima</span></strong></p>
+        </div>
+        <div class="work">
+          <a class="cell txt" href="works.html#works"><span class="ttl serif"><span class="t-ja">あけぼの</span><span class="t-en">Akebono</span></span></a>
+          <p class="meta"><strong><span class="t-ja">あけぼの</span><span class="t-en">Akebono</span></strong><span><span class="t-ja">劇伴音楽</span><span class="t-en">Incidental music</span></span></p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Hina Nishide</footer>
+<footer>
+  <div class="ft-top">
+    <p class="ft-lead"><span class="t-ja">お仕事のご依頼・ご相談はこちらから。</span><span class="t-en">For commissions and enquiries.</span></p>
+    <a class="ft-mail" href="mailto:hinanishide.music@gmail.com">hinanishide.music@gmail.com</a>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-cols">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">X</a></li>
+        <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">SoundCloud</a></li>
+      </ul>
+    </div>
+    <p class="ft-copy">© 2026 Hina Nishide</p>
+  </div>
+  <p class="ft-H" aria-hidden="true">H</p>
+</footer>
 
-<script src="js/main.js?v=14"></script>
+<script src="js/main.js?v=35"></script>
 </body>
 </html>

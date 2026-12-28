@@ -9,17 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=35">
 <script>
   (function(){var l='ja',m=location.search.match(/[?&]lang=(ja|en)/);
   try{if(m){l=m[1];}else{var s=sessionStorage.getItem('lang');if(s==='en'||s==='ja'){l=s;}}}catch(e){if(m){l=m[1];}}
   document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;})();
-  /* loading screen: first visit of a session, and on reload */
   try{var n=performance.getEntriesByType('navigation')[0];var rl=n&&n.type==='reload';
   if(sessionStorage.getItem('seen')&&!rl){document.documentElement.className+=' no-loader';}}catch(e){}
 </script>
 </head>
-<body>
+<body class="home">
 
 <div id="loader" aria-hidden="true"><img src="img/favicon_3.jpg" alt=""></div>
 
@@ -40,14 +39,25 @@
 </header>
 
 <main>
+  <div class="pagehead">
+    <img class="ph-img" src="img/banner/about.jpg" alt="" onerror="this.remove()">
+    <div class="wrap"><h1 class="serif">About</h1></div>
+  </div>
+
   <section id="about">
     <div class="ab">
-      <h1 class="ab-name"><span class="t-ja">西出 妃那</span><span class="t-en">Hina Nishide</span></h1>
+      <div class="ab-top">
+        <img class="ab-photo" src="img/pf.jpg" data-alt-ja="西出 妃那 Hina Nishide のポートレート" data-alt-en="Portrait of Hina Nishide" alt="西出 妃那 Hina Nishide のポートレート">
+        <div class="ab-id">
+          <h2 class="ab-name"><span class="jp">西出 妃那</span> <span class="en">Hina Nishide</span></h2>
+          <p class="ab-role"><span class="t-ja">作曲家 ／ 劇伴作曲</span><span class="t-en">Composer / Screen music</span></p>
+        </div>
+      </div>
 
       <div class="ab-text">
-        <p class="t-ja">クラシックを基盤に作曲を学び、ヤマハジュニア創作研究コースにて研鑽を積む。第42回全日本ジュニアクラシック音楽コンクール全国大会 作曲ソロ部門では、「主題と変奏」を自作自演で演奏し第3位。現在は桐朋学園大学作曲科4年に在学。桐朋学園 第46回作曲作品展にて「Quatre Mouvements 〜木管五重奏のための〜」を発表した。</p>
+        <p class="t-ja">クラシックを基盤に作曲を学ぶ。第42回全日本ジュニアクラシック音楽コンクール全国大会 作曲ソロ部門では、「主題と変奏」を自作自演で演奏し第3位。現在は桐朋学園大学作曲科4年に在学。桐朋学園 第46回作曲作品展にて「Quatre Mouvements 〜木管五重奏のための〜」を発表した。</p>
         <p class="t-ja">学内演奏会やワークショップ等を通して、室内楽からオーケストラまで幅広く作品を発表。現在は劇伴作曲家として活動し、映像作品を中心に音楽制作を行っている。</p>
-        <p class="t-en">Hina Nishide studied composition on a foundation of classical music and trained in the Creative Research Course at Yamaha Junior. At the 42nd All Japan Junior Classical Music Competition national finals, she won third prize in the composition solo division, performing her own “Theme and Variations.” She is currently in her fourth year in the Composition Department at Toho Gakuen School of Music, and presented “Quatre Mouvements — for Woodwind Quintet” at the 46th Toho Gakuen Composition Exhibition.</p>
+        <p class="t-en">Hina Nishide studied composition on a foundation of classical music. At the 42nd All Japan Junior Classical Music Competition national finals, she won third prize in the composition solo division, performing her own “Theme and Variations.” She is currently in her fourth year in the Composition Department at Toho Gakuen School of Music, and presented “Quatre Mouvements — for Woodwind Quintet” at the 46th Toho Gakuen Composition Exhibition.</p>
         <p class="t-en">Through university concerts and workshops she has presented works ranging from chamber music to orchestra. She now works as a composer for screen, writing music mainly for film and video productions.</p>
       </div>
 
@@ -69,18 +79,74 @@
       <div class="ab-rows">
         <div class="ab-row"><div class="k"><span class="t-ja">受賞</span><span class="t-en">Award</span></div><div class="v"><span class="t-ja">第42回 全日本ジュニアクラシック音楽コンクール 全国大会 作曲ソロ部門 第3位<small>「主題と変奏」（自作自演）</small></span><span class="t-en">3rd prize, Composition Solo Division — 42nd All Japan Junior Classical Music Competition, National Finals<small>“Theme and Variations” (performed by the composer)</small></span></div></div>
         <div class="ab-row"><div class="k"><span class="t-ja">発表</span><span class="t-en">Presented</span></div><div class="v"><span class="t-ja">桐朋学園 第46回作曲作品展<small>「Quatre Mouvements 〜木管五重奏のための〜」</small></span><span class="t-en">46th Toho Gakuen Composition Exhibition<small>“Quatre Mouvements — for Woodwind Quintet”</small></span></div></div>
-        <div class="ab-row"><div class="k"><span class="t-ja">学び</span><span class="t-en">Study</span></div><div class="v"><span class="t-ja">ヤマハジュニア 創作研究コース／桐朋学園大学 作曲科（4年在学）</span><span class="t-en">Yamaha Junior, Creative Research Course / Toho Gakuen School of Music, Composition Department (4th year)</span></div></div>
+        <div class="ab-row"><div class="k"><span class="t-ja">学び</span><span class="t-en">Study</span></div><div class="v"><span class="t-ja">桐朋学園大学 作曲科（4年在学）</span><span class="t-en">Toho Gakuen School of Music, Composition Department (4th year)</span></div></div>
         <div class="ab-row"><div class="k"><span class="t-ja">活動</span><span class="t-en">Activity</span></div><div class="v"><span class="t-ja">学内演奏会・ワークショップ等で、室内楽からオーケストラまで作品を発表</span><span class="t-en">Chamber and orchestral works presented at university concerts and workshops</span></div></div>
         <div class="ab-row"><div class="k"><span class="t-ja">現在</span><span class="t-en">Now</span></div><div class="v"><span class="t-ja">劇伴作曲家として、映像作品を中心に音楽制作を行う</span><span class="t-en">Composing for screen, mainly film and video productions</span></div></div>
       </div>
 
-      <img class="ab-photo" src="img/pf.jpg" data-alt-ja="Hina Nishide のポートレート" data-alt-en="Portrait of Hina Nishide" alt="Hina Nishide のポートレート" loading="lazy">
+      <h2 class="ab-h"><span class="t-ja">過去作品一覧</span><span class="t-en">Past Works</span></h2>
+      <div class="ab-rows">
+        <div class="ab-row"><div class="k"><span class="t-ja">室内楽</span><span class="t-en">Chamber</span></div><div class="v"><span class="t-ja">Quatre Mouvements<small>木管五重奏のための</small></span><span class="t-en">Quatre Mouvements<small>for Woodwind Quintet</small></span></div></div>
+        <div class="ab-row"><div class="k"><span class="t-ja">室内楽</span><span class="t-en">Chamber</span></div><div class="v"><span class="t-ja">“Eclipse” pour Violoncelle et Piano<small>チェロとピアノ</small></span><span class="t-en">“Eclipse” pour Violoncelle et Piano<small>Cello & Piano</small></span></div></div>
+        <div class="ab-row"><div class="k"><span class="t-ja">室内楽</span><span class="t-en">Chamber</span></div><div class="v"><span class="t-ja">ピアノ三重奏のためのソナタ<small>ピアノ三重奏</small></span><span class="t-en">Sonata for Piano Trio<small>Piano Trio</small></span></div></div>
+        <div class="ab-row"><div class="k"><span class="t-ja">管弦楽</span><span class="t-en">Orchestral</span></div><div class="v"><span class="t-ja">“Eclipse II”<small>室内管弦楽</small></span><span class="t-en">“Eclipse II”<small>Chamber Orchestra</small></span></div></div>
+        <div class="ab-row"><div class="k"><span class="t-ja">ピアノ</span><span class="t-en">Piano</span></div><div class="v"><span class="t-ja">主題と変奏<small>第42回 全日本ジュニアクラシック音楽コンクール 作曲ソロ部門（自作自演）</small></span><span class="t-en">Theme and Variations<small>Composition Solo Division, 42nd All Japan Junior Classical Music Competition (performed by the composer)</small></span></div></div>
+      </div>
+    </div>
+
+    <div class="wrap ab-videos">
+      <h2 class="ab-h"><span class="t-ja">クラシック作品の映像</span><span class="t-en">Classical works — videos</span></h2>
+      <div class="g">
+        <button class="cell vid" type="button" data-video="video/sonata.mp4">
+          <img src="video/hero.jpg" loading="lazy" alt="">
+          <span class="cap"><span class="t-ja">ピアノ三重奏のためのソナタ</span><span class="t-en">Sonata for Piano Trio</span></span>
+        </button>
+        <button class="cell yt" type="button" data-yt="ErIuyZueXoM" data-start="1800">
+          <img src="https://i.ytimg.com/vi/ErIuyZueXoM/hqdefault.jpg" loading="lazy" alt="">
+          <span class="cap"><span class="t-ja">クラシック作品 01</span><span class="t-en">Classical work 01</span></span>
+        </button>
+        <button class="cell yt" type="button" data-yt="0Axq09tgttU">
+          <img src="https://i.ytimg.com/vi/0Axq09tgttU/hqdefault.jpg" loading="lazy" alt="">
+          <span class="cap"><span class="t-ja">クラシック作品 02</span><span class="t-en">Classical work 02</span></span>
+        </button>
+        <button class="cell yt" type="button" data-yt="1iM3igab8Vk">
+          <img src="https://i.ytimg.com/vi/1iM3igab8Vk/hqdefault.jpg" loading="lazy" alt="">
+          <span class="cap"><span class="t-ja">クラシック作品 03</span><span class="t-en">Classical work 03</span></span>
+        </button>
+        <button class="cell yt" type="button" data-yt="B35cnwf27sc">
+          <img src="https://i.ytimg.com/vi/B35cnwf27sc/hqdefault.jpg" loading="lazy" alt="">
+          <span class="cap"><span class="t-ja">クラシック作品 04</span><span class="t-en">Classical work 04</span></span>
+        </button>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Hina Nishide</footer>
+<footer>
+  <div class="ft-top">
+    <p class="ft-lead"><span class="t-ja">お仕事のご依頼・ご相談はこちらから。</span><span class="t-en">For commissions and enquiries.</span></p>
+    <a class="ft-mail" href="mailto:hinanishide.music@gmail.com">hinanishide.music@gmail.com</a>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-cols">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">X</a></li>
+        <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">SoundCloud</a></li>
+      </ul>
+    </div>
+    <p class="ft-copy">© 2026 Hina Nishide</p>
+  </div>
+  <p class="ft-H" aria-hidden="true">H</p>
+</footer>
 
-<script src="js/main.js?v=14"></script>
+<script src="js/main.js?v=35"></script>
 </body>
 </html>
